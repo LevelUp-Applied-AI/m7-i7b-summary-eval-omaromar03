@@ -1,51 +1,116 @@
-# Module 7 Week B — Integration Task: Summarization & Integrated Evaluation Report
+# Module 7 Week B — Summarization & Integrated Evaluation
 
-This is the starter repo for the Module 7 Week B Integration Task. **The integrated evaluation report you produce here is the M7 deliverable.**
+This repository contains the Module 7 Week B integration task for summarization and integrated model evaluation. The task evaluates a pre-trained encoder-decoder summarization model on a tech / entertainment news corpus, computes ROUGE scores against reference summaries, and supports the final integrated evaluation report for Module 7.
 
-The full integration guide is at <a href="https://levelup-applied-ai.github.io/aispire-14005-pages/modules/module-7/496c1c2b" target="_blank">the integration guide page</a> — read it first.
+## Summarization Model
 
-## Quick start
+The default summarization model used in this task is:
 
-```bash
-pip install -r requirements.txt
-make summarize    # runs full pipeline; first run downloads ~250 MB
-```
+`sshleifer/distilbart-cnn-6-6`
 
-The first call to `pipeline("summarization", ...)` downloads the model. Plan ~3 minutes for the first run; subsequent runs use cached weights. The full evaluation on 120 articles completes in ~6–8 minutes on CPU after the model is cached.
+This is a distilled BART encoder-decoder model from Hugging Face, designed for abstractive summarization. The model is loaded from Hugging Face Hub at runtime, so no model weights are committed to this repository. The helper function `get_summarizer_model_name()` also supports the `SUMM_MODEL_FOR_CI` environment variable, which allows the autograder to run smoke tests with a smaller substitute model.
 
-## What you will produce
+## Dataset
 
-Committed:
-- `summarize.py` — your implementation
-- Updated `README.md` — 1–2 paragraphs documenting model id, corpus version, re-run command (this section is the template; replace it)
-- `summary_predictions.csv` — 120 rows with reference, predicted, and per-summary ROUGE
-- `summary_metrics.json` — aggregate ROUGE-1/2/L F1
-- `integrated-evaluation-report.md` — six-section integrated report (the M7 deliverable). Includes an optional Section 7 (Challenge Extensions) for learners completing challenge tiers — see the integration's learner guide.
+The evaluation uses the Module 6 tech / entertainment news corpus. The article file contains 120 tech news articles:
 
-**No model file** — pre-trained model loads from Hugging Face Hub at runtime.
+`data/tech_news_articles.csv`
 
-## Data
+The reference summaries are stored in:
 
-- `data/tech_news_articles.csv` — 1,033 tech / entertainment / digital-culture news articles, curated from <a href="https://huggingface.co/datasets/glnmario/news-qa-summarization" target="_blank">glnmario/news-qa-summarization</a>. The full pool is here for inspection and stretch use; the integration evaluates on the 120-article subset that has reference summaries.
-- `data/tech_news_summaries_reference.csv` — 120 reference summaries (one per evaluated article), shipped with the curated dataset (CNN editor-authored summaries from the source dataset).
-- `data/tiny_articles_smoke.csv` + `data/tiny_refs_smoke.csv` — 3-row CI smoke fixtures (articles and references in separate files, matching the real-data schema).
+`data/tech_news_summaries_reference.csv`
 
-## Make targets
+The pipeline joins both files on `article_id`, summarizes each article, compares the predicted summary against the reference summary, and writes per-article ROUGE scores.
+
+## How to Re-run the Evaluation
+
+To run the full summarization evaluation, use:
 
 ```bash
-make summarize    # full pipeline against the 120-article evaluation set
-make smoke        # CI-only target — 3-row fixture
-make clean        # remove generated outputs
+make summarize# Module 7 Week B — Summarization & Integrated Evaluation
+
+This repository contains the Module 7 Week B integration task for summarization and integrated model evaluation. The task evaluates a pre-trained encoder-decoder summarization model on a tech / entertainment news corpus, computes ROUGE scores against reference summaries, and supports the final integrated evaluation report for Module 7.
+
+## Summarization Model
+
+The default summarization model used in this task is:
+
+`sshleifer/distilbart-cnn-6-6`
+
+This is a distilled BART encoder-decoder model from Hugging Face, designed for abstractive summarization. The model is loaded from Hugging Face Hub at runtime, so no model weights are committed to this repository.
+
+The helper function `get_summarizer_model_name()` also supports the `SUMM_MODEL_FOR_CI` environment variable. This allows the autograder to run smoke tests with a smaller substitute model without changing the code.
+
+## Dataset
+
+The evaluation uses the Module 6 tech / entertainment news corpus.
+
+The article file contains 120 tech / entertainment news articles:
+
+`data/tech_news_articles.csv`
+
+The reference summaries are stored in:
+
+`data/tech_news_summaries_reference.csv`
+
+The pipeline joins both files on `article_id`, summarizes each article, compares the predicted summary against the reference summary, and writes per-article ROUGE scores.
+
+## How to Re-run the Evaluation
+
+To run the full summarization evaluation, use:
+
+```bash
+make summarize
 ```
 
-## Submission
+If `make` is not available on Windows PowerShell, run the script directly:
 
-Open a Pull Request from your working branch into `main`. The autograder runs `make smoke` against the 3-row fixture and validates artifact schemas. PR description requirements are in the integration guide.
+```bash
+python summarize.py
+```
 
----
+The full run produces:
 
-## License
+- `summary_predictions.csv`
+- `summary_metrics.json`
 
-This repository is provided for educational use only. See [LICENSE](LICENSE) for terms.
+## Current Results
 
-You may clone and modify this repository for personal learning and practice, and reference code you wrote here in your professional portfolio. Redistribution outside this course is not permitted.
+The full evaluation was run on 120 articles using:
+
+`sshleifer/distilbart-cnn-6-6`
+
+| Metric | Value |
+|---|---:|
+| ROUGE-1 F1 | 0.3683 |
+| ROUGE-2 F1 | 0.1572 |
+| ROUGE-L F1 | 0.2670 |
+| n | 120 |
+
+These results show that the pre-trained summarization model captures a reasonable amount of unigram and sequence-level overlap with the reference summaries. However, the lower ROUGE-2 score suggests that the generated summaries often use different phrasing or miss some specific phrase-level matches.
+
+## Files Produced
+
+- `summarize.py` — implements the summarization pipeline, single-document summarization, ROUGE scoring, and corpus-level evaluation.
+- `summary_predictions.csv` — contains one row per article with the reference summary, predicted summary, and per-article ROUGE scores.
+- `summary_metrics.json` — contains aggregate ROUGE-1, ROUGE-2, ROUGE-L, the number of evaluated examples, and the model name.
+- `integrated-evaluation-report.md` — contains the final Module 7 integrated comparison report.
+
+## Implementation Summary
+
+The summarization pipeline follows these steps:
+
+1. Load the article dataset from `data/tech_news_articles.csv`.
+2. Load the reference summaries from `data/tech_news_summaries_reference.csv`.
+3. Join both files using `article_id`.
+4. Build a Hugging Face summarization pipeline.
+5. Generate one predicted summary for each article.
+6. Compute ROUGE-1, ROUGE-2, and ROUGE-L F1 for each predicted summary.
+7. Save all predictions to `summary_predictions.csv`.
+8. Save aggregate metrics to `summary_metrics.json`.
+
+## Notes
+
+The model is loaded at runtime from Hugging Face Hub. The first run may take longer because the model weights need to be downloaded and cached locally. Later runs are faster because the cached model is reused.
+
+On CPU, the full evaluation can take several minutes because it summarizes 120 articles.
