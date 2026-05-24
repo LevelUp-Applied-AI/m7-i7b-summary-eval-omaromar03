@@ -1,0 +1,21 @@
+qid,question,strategy_a_pred,strategy_b_pred,gold_answer,strategy_a_em,strategy_a_f1,strategy_b_em,strategy_b_f1
+EX_01,In what year were the local government elections in Senegal that Radio Sud covered?,2006,cell phones are helping many states to progress towards fair and fair elections,2006,1,1.0,0,0.0
+EX_02,Which university is Leonardo Arriola an Associate Professor at?,Indiana University,U.N,"University of California, Berkeley",0,0.3333333333333333,0,0.0
+EX_03,How long was Twitter offline on Wednesday morning?,90 minutes,enormous number of users,90 minutes,1,1.0,0,0.0
+EX_04,Which government department created the predecessor to today's Internet?,Department of Defense,Twitter,Department of Defense,1,1.0,0,0.0
+EX_05,At what age did Luciano Pavarotti die?,71,71,71,1,1.0,1,1.0
+EX_06,What illness did Pavarotti suffer from before his death?,pancreatic cancer,pancreatic cancer,pancreatic cancer,1,1.0,1,1.0
+EX_07,On what date was Heath Ledger found dead?,January 22,eight years ago,"Tuesday, January 22",0,0.8,0,0.0
+EX_08,Which character did Heath Ledger portray in Brokeback Mountain?,Ennis del Mar,Ennis del Mar,Ennis del Mar,1,1.0,1,1.0
+EX_09,How old is Khun Lek the resident of the Wat Tewarat community?,76,at least two days,76,1,1.0,0,0.0
+EX_10,Who is the Prime Minister mentioned in the article?,Yingluck Shinawatra,Bangkok,Yingluck Shinawatra,1,1.0,0,0.0
+EX_11,On how many websites has Facebook's like button been installed?,more than 2 million,2010,more than 2 million,1,1.0,0,0.0
+EX_12,Which Rutgers University student committed suicide in September after a video of his sexual encounter was streamed without his knowledge?,Tyler Clementi,2010,Tyler Clementi,1,1.0,0,0.0
+EX_13,How old was Chandra Levy?,25,13,25,1,1.0,0,0.0
+EX_14,When was Chandra Levy's skull found in the park?,"May 22, 2002",Ingmar Guandique,"May 22, 2002",1,1.0,0,0.0
+EX_15,Who places banner ads and spreads viral videos for companies?,Branding consultants,a social media consultant,branding consultants,1,1.0,0,0.0
+EX_16,Why has the recruiting industry experienced a shift?,networking sites,Branding is a buzzword,mostly due to networking sites,0,0.5714285714285715,0,0.0
+EX_17,How many past commercial hits are in the Hit Song Science database?,over 3.5 million,one to ten,over 3.5 million,1,1.0,0,0.0
+EX_18,Who is the General Manager EMEA of Music Intelligence Solutions?,Jimena Llosa,Barcelona,Jimena Llosa,1,1.0,0,0.0
+EX_19,By what percent did News Corporation's quarterly profits slide?,47 percent,advertising revenues,47 percent,1,1.0,0,0.0
+EX_20,How many newspapers in the U.S. have shut down since January 2008 according to Paper Cuts?,At least 120,U.S. newspaper industry in a state of crisis,At least 120,1,1.0,0,0.0
